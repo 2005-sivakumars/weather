@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">Weather</div>
+        <div class="controls">
+          <div class="search" style="position:relative">
+            <input id="search-input" type="text" placeholder="Search city…" aria-label="City name" autocomplete="off" />
+            <button id="search-btn" title="Search">Search</button>
+            <div id="suggest" class="suggest" role="listbox" aria-label="Suggestions"></div>
+          </div>
+          <button id="geo-btn" class="secondary" title="Use my location">Use Location</button>
+          <div class="toggle" role="group" aria-label="Units">
+            <button id="unit-c" class="chip active" data-unit="c">°C</button>
+            <button id="unit-f" class="chip" data-unit="f">°F</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="current card glass" id="current-card">
+          <div class="current-left">
+            <div class="icon" id="current-icon" aria-hidden="true">☀️</div>
+            <div class="temp">
+              <span id="current-temp" class="value">–</span>
+              <span class="unit" id="current-unit">°C</span>
+            </div>
+            <div class="desc" id="current-desc">Loading…</div>
+            <div class="place-time">
+              <span id="location-name">—</span>
+              <span id="local-time">—</span>
+            </div>
+          </div>
+          <div class="current-right">
+            <ul class="metrics">
+              <li><span>Feels like</span><strong id="feels-like">—</strong></li>
+              <li><span>Humidity</span><strong id="humidity">—</strong></li>
+              <li><span>Wind</span><strong id="wind">—</strong></li>
+            </ul>
+            <ul class="extras">
+              <li><span>Sunrise</span><strong id="sunrise">—</strong></li>
+              <li><span>Sunset</span><strong id="sunset">—</strong></li>
+              <li><span>Precipitation</span><strong id="precip">—</strong></li>
+              <li><span>UV index</span><strong id="uv">—</strong></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card glass" id="hourly-card">
+          <canvas id="hourly-canvas" width="1000" height="200" style="width:100%;height:200px"></canvas>
+        </section>
+
+        <section class="forecast" id="forecast">
+          <!-- Forecast cards will be injected here -->
+        </section>
+      </main>
+
+      <footer class="foot">
+        <span>Powered by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer noopener">Open‑Meteo</a></span>
+      </footer>
+    </div>
+
+    <template id="forecast-item">
+      <div class="day card glass">
+        <div class="day-name">Mon</div>
+        <div class="day-icon" aria-hidden="true">⛅</div>
+        <div class="day-temps">
+          <span class="tmax">—</span>
+          <span class="tmin">—</span>
+        </div>
+        <div class="day-desc">—</div>
+      </div>
+    </template>
+
+    <script src="app.js" type="module"></script>
+  </body>
+  </html>
